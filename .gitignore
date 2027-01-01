@@ -1,0 +1,5 @@
+# Solo en la computadora: pruebas y material de referencia
+.taste-skill/
+referencia/
+node_modules/
+.env*

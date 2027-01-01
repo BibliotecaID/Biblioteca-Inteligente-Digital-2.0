@@ -1,0 +1,27 @@
+<!-- Bloque retirado de la portada. Para regresarlo, pégalo en index.html antes del BLOQUE 5. Sus estilos y su código siguen en portada.css y portada.js -->
+    <section class="panel simuladores" id="simuladores" aria-labelledby="titulo-simuladores">
+      <div class="simuladores-texto">
+        <h2 class="titular" id="titulo-simuladores">Estudiar no tiene que ser solo leer</h2>
+        <p class="entrada">Cada materia tendrá sus propios simuladores para que cambies un valor y veas qué pasa, en lugar de solo imaginarlo.</p>
+        <p><strong>Más simuladores en camino.</strong> Este es solo una muestra de física. Los de cada materia llegarán próximamente.</p>
+      </div>
+      <div class="simulador" id="simulador">
+        <p class="simulador-pregunta" id="sim-pregunta">¿Con qué ángulo llega más lejos la pelota?</p>
+        <svg viewBox="0 0 640 330" role="img" aria-labelledby="sim-desc">
+          <title id="sim-desc">Recorrido de la pelota</title>
+          <path class="suelo" d="M14 288H626"/>
+          <g class="marcas"><path d="M40 288v10M290 288v10M540 288v10"/><text x="40" y="320">0 m</text><text x="290" y="320">5 m</text><text x="540" y="320">10 m</text></g>
+          <path class="recorrido borde" id="sim-borde" d="M40 272"/>
+          <path class="recorrido" id="sim-tubo" d="M40 272"/>
+          <circle class="pelota" id="sim-pelota" cx="40" cy="272" r="17"/>
+        </svg>
+        <div class="control">
+          <label for="angulo">Ángulo</label>
+          <input id="angulo" type="range" min="15" max="75" step="1" value="60">
+          <output id="sim-angulo" for="angulo">60°</output>
+        </div>
+        <p class="respuesta" id="sim-resultado" role="status"></p>
+        <p class="nota">Muestra. La pelota sale a 10 metros por segundo y no se toma en cuenta el aire.</p>
+      </div>
+    </section>
+

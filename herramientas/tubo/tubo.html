@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Dibuja el tubo azul de BID-M. Sin librerías. Se usa con render.mjs. -->
+<meta charset="utf-8">
+<title>Tubo de BID-M</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<pre id="salida"></pre>
+<script src="escenas.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const escena = ESCENAS[q.get('escena') || 'portada'];
+const ESCALA = Number(q.get('escala') || escena.escala || 1.5);
+const BORRADOR = q.has('escala');
+const W = escena.ancho, H = escena.alto;
+const lienzo = document.createElement('canvas');
+lienzo.width = Math.round(W * ESCALA); lienzo.height = Math.round(H * ESCALA);
+const gl = lienzo.getContext('webgl2', {alpha:true, antialias:true, premultipliedAlpha:true, preserveDrawingBuffer:true});
+
+// Curva suave que pasa por todos los puntos (Catmull-Rom centrípeta).
+function curva(puntos, n) {
+  const P = puntos.map(p => [p[0], p[1], p[2] || 0, p[3] || 1]);
+  const a = P[0], b = P[1], y = P[P.length-1], x = P[P.length-2];
+  P.unshift(a.map((v,i) => 2*v - b[i])); P.push(y.map((v,i) => 2*v - x[i]));
+  const fino = [];
+  const d = (p,r) => Math.max(1e-4, Math.pow(Math.hypot(p[0]-r[0], p[1]-r[1], p[2]-r[2]), .5));
+  for (let i = 1; i < P.length-2; i++) {
+    const [p0,p1,p2,p3] = [P[i-1],P[i],P[i+1],P[i+2]];
+    const t0=0, t1=t0+d(p0,p1), t2=t1+d(p1,p2), t3=t2+d(p2,p3);
+    for (let k = 0; k < 60; k++) {
+      const t = t1 + (t2-t1)*k/60;
+      const L = (u,v,ta,tb) => u.map((m,j) => m*(tb-t)/(tb-ta) + v[j]*(t-ta)/(tb-ta));
+      const A1=L(p0,p1,t0,t1), A2=L(p1,p2,t1,t2), A3=L(p2,p3,t2,t3);
+      const B1=L(A1,A2,t0,t2), B2=L(A2,A3,t1,t3);
+      fino.push(L(B1,B2,t1,t2));
+    }
+  }
+  fino.push(P[P.length-2]);
+  // Puntos a distancias iguales.
+  const acum=[0];
+  for (let i=1;i<fino.length;i++) acum.push(acum[i-1]+Math.hypot(fino[i][0]-fino[i-1][0],fino[i][1]-fino[i-1][1],fino[i][2]-fino[i-1][2]));
+  const total=acum.at(-1), sal=[]; let j=0;
+  for (let i=0;i<=n;i++){const s=total*i/n;while(j<acum.length-2&&acum[j+1]<s)j++;const f=(s-acum[j])/Math.max(1e-6,acum[j+1]-acum[j]);sal.push(fino[j].map((v,k)=>v+(fino[j+1][k]-v)*Math.min(1,f)));}
+  return {pts:sal,total};
+}
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)}, cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], punto=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const V=[],I=[],bolas=[]; 
+for (const tubo of escena.tubos) {
+  const N=BORRADOR?420:1100, M=BORRADOR?40:72, {pts,total}=curva(tubo.puntos,N), R=tubo.radio;
+  let n0=null;const base=V.length/10;
+  for (let i=0;i<=N;i++){
+    const p=pts[i], t=norm([0,1,2].map(k=>pts[Math.min(N,i+1)][k]-pts[Math.max(0,i-1)][k]));
+    if(!n0)n0=norm(cruz(t,Math.abs(t[2])<.9?[0,0,1]:[1,0,0]));
+    n0=norm(n0.map((v,k)=>v-punto(n0,t)*t[k])); const b0=cruz(t,n0);
+    const s=total*i/N; let r=R*p[3]*(1+.035*Math.sin(s/95)+.02*Math.sin(s/41+1.3)), pend=0;
+    for (const [dist,lado] of [[s,-1],[total-s,1]]) {
+      if ((lado<0?tubo.puntaInicio:tubo.puntaFinal) && dist<r){const c=1-dist/r; pend=lado*c; r*=Math.sqrt(Math.max(0,1-c*c));}
+    }
+    for(let j=0;j<=M;j++){const a=j/M*Math.PI*2,c=Math.cos(a),e=Math.sin(a);const d=n0.map((v,k)=>v*c+b0[k]*e);
+      const nn=norm(d.map((v,k)=>v*Math.sqrt(Math.max(0,1-pend*pend))+t[k]*pend));
+      V.push(p[0]+d[0]*r,p[1]+d[1]*r,p[2]+d[2]*r,...nn,s,a,i/N,R);}
+  }
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=base+i*(M+1)+j,b=a+M+1;I.push(a,b,a+1,b,b+1,a+1);}
+  const K=Math.min(BORRADOR?48:90,Math.round(total/(R*.55)));
+  for(let i=0;i<=K;i++){const p=pts[Math.round(i*N/K)];bolas.push([p[0],p[1],p[2],R*p[3]*.94]);}
+}
+const NB=Math.min(180,bolas.length);
+const vs=`#version 300 es
+in vec3 p;in vec3 n;in vec4 e;uniform vec2 tam;out vec3 P;out vec3 N;out vec4 E;
+void main(){P=p;N=n;E=e;gl_Position=vec4(p.x/tam.x*2.-1.,1.-p.y/tam.y*2.,-p.z/2000.,1.);}`;
+const fs=`#version 300 es
+precision highp float;in vec3 P;in vec3 N;in vec4 E;out vec4 C;uniform vec4 B[${NB}];
+float h(vec3 p){p=fract(p*.3183099+vec3(.1,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float r(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float alto(vec3 q){return r(q/9.)*.5+r(q/4.2)*.34+r(q/2.1)*.2;}
+void main(){
+  vec3 n=normalize(N);float d=1.1;
+  float a0=alto(P);vec3 g=vec3(alto(P+vec3(d,0,0))-a0,alto(P+vec3(0,d,0))-a0,alto(P+vec3(0,0,d))-a0)/d;
+  g-=n*dot(g,n);vec3 m=normalize(n-g*3.1);
+  vec3 L=normalize(vec3(-.52,-.74,.62)),V=vec3(0,0,1);
+  float luz=1.,ao=1.;
+  for(int i=0;i<${NB};i++){vec3 c=B[i].xyz-P;float R=B[i].w,l=length(c);if(l<R*1.32)continue;
+    float t=dot(c,L);if(t>0.){float k=length(c-L*t);luz*=mix(1.,smoothstep(R*.55,R*1.35,k),.62);}
+    float cs=dot(c/l,n);if(cs>0.)ao*=1.-min(.55,cs*R*R/(l*l)*.55);}
+  luz=max(luz,.3);
+  float dif=clamp(dot(m,L)*.62+.38,0.,1.),liso=clamp(dot(n,L)*.62+.38,0.,1.);
+  float v=mix(dif,liso,.35)*mix(.5,1.,luz)*mix(.62,1.,ao);
+  vec3 s0=vec3(.015,.16,.50),s1=vec3(.055,.37,.90),s2=vec3(.302,.635,1.),s3=vec3(.72,.89,1.);
+  vec3 c=mix(s0,s1,smoothstep(.06,.36,v));c=mix(c,s2,smoothstep(.34,.68,v));c=mix(c,s3,smoothstep(.72,1.02,v));
+  float br=pow(max(dot(reflect(-L,m),V),0.),22.)*luz;c+=vec3(.75,.9,1.)*br*.34;
+  float borde=pow(1.-max(dot(m,V),0.),2.6);c=mix(c,vec3(.60,.84,1.),borde*.5*mix(.35,1.,ao)*smoothstep(-.7,.5,dot(n,vec3(-.6,-.6,.2))+.35));
+  float chispa=smoothstep(.80,.97,r(P/1.7)*.6+a0*.55);c+=vec3(.5,.72,.9)*chispa*.42*mix(.25,1.,v);
+  // Aclara la sombra para que las letras negras que pasan encima se lean siempre (contraste de 3 o más)
+  float lum=dot(pow(max(c,0.),vec3(2.2)),vec3(.2126,.7152,.0722));c=mix(vec3(.10,.38,.91),c,smoothstep(0.,.2,lum));
+  C=vec4(clamp(c,0.,1.),1.);
+}`;
+const comp=(t,f)=>{const s=gl.createShader(t);gl.shaderSource(s,f);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s};
+try{
+const pr=gl.createProgram();gl.attachShader(pr,comp(gl.VERTEX_SHADER,vs));gl.attachShader(pr,comp(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW);
+[['p',3,0],['n',3,12],['e',4,24]].forEach(([k,c,o])=>{const l=gl.getAttribLocation(pr,k);if(l>=0){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,40,o)}});
+gl.uniform2f(gl.getUniformLocation(pr,'tam'),W,H);gl.uniform4fv(gl.getUniformLocation(pr,'B'),new Float32Array(bolas.slice(0,NB).flat()));
+gl.viewport(0,0,lienzo.width,lienzo.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_INT,0);
+// Recortes con suavizado, en WebP.
+const fuera=(escena.recortes||[{nombre:q.get('escena'),x:0,y:0,ancho:W,alto:H}]).map(c=>{
+  const o=document.createElement('canvas'),f=BORRADOR?ESCALA:(c.escala||escena.salida||1.25);o.width=Math.round(c.ancho*f);o.height=Math.round(c.alto*f);
+  const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(lienzo,c.x*ESCALA,c.y*ESCALA,c.ancho*ESCALA,c.alto*ESCALA,0,0,o.width,o.height);
+  return c.nombre+'|'+o.toDataURL('image/webp',escena.calidad||.82)});
+document.getElementById('salida').textContent='INICIO\n'+fuera.join('\n')+'\nFIN';
+}catch(err){document.getElementById('salida').textContent='ERROR '+err}
+</script>

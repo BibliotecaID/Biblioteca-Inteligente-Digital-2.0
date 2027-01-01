@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BID-M, Biblioteca Inteligente Digital de Matemáticas</title>
+  <meta name="description" content="Una biblioteca digital gratuita para aprender matemáticas, física y más materias a tu manera, con información de fuentes verificadas.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/stickers/lapiz.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fuentes/font.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="datos/materias.js" defer></script>
+  <script src="js/portada.js" defer></script>
+</head>
+<!-- Lo que lleva data-provisional usa un texto propuesto que todavía falta confirmar. -->
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+
+  <header class="barra">
+    <a class="pildora marca" href="#inicio" rel="home">BID-M</a>
+    <button class="pildora" type="button" data-abre="aviso-sesion">Iniciar sesión <small>Próximamente</small></button>
+  </header>
+
+  <!-- tabindex="-1" permite que el foco del teclado llegue a la sección al usar un enlace -->
+  <main id="contenido" tabindex="-1">
+
+    <!-- BLOQUE 1. Primera pantalla -->
+    <section class="panel inicio" id="inicio" tabindex="-1" aria-labelledby="titulo-inicio">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/tubo/celular-inicio.webp" width="390" height="520">
+        <img class="inicio-tubo" src="assets/tubo/inicio.webp" width="1440" height="1200" alt="" fetchpriority="high">
+      </picture>
+      <div class="inicio-texto">
+        <h1 class="titular nombre" id="titulo-inicio">BID-M
+          <img class="sticker s-lapiz" src="assets/stickers/lapiz.svg" alt="" width="200" height="196">
+          <img class="sticker s-matraz" src="assets/stickers/matraz.svg" alt="" width="200" height="196">
+          <img class="sticker s-iman" src="assets/stickers/iman.svg" alt="" width="200" height="196">
+        </h1>
+        <p class="nombre-completo">Biblioteca Inteligente Digital de Matemáticas</p>
+        <p class="frase" data-provisional="frase-principal"><span>Cada quien aprende distinto.</span> <span>Aquí aprendes a tu manera.</span></p>
+        <p class="apoyo" data-provisional="frase-de-apoyo">Matemáticas, física, química, biología y mucho más, con información de fuentes verificadas y distintos métodos para aprender. De forma gratuita, para todos los que quieran aprender.</p>
+        <div class="acciones">
+          <a class="ts-button" href="#materias" data-provisional="boton-principal">Abre la biblioteca</a>
+          <a class="pildora" href="#como-funciona" data-provisional="boton-secundario">¿Cómo funciona?</a>
+          <p class="etapa">Beta · En proceso</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2. Qué es (el origen se quitó, ver cerebro) -->
+    <div class="panel bloque-origen">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/tubo/celular-origen.webp" width="390" height="620">
+        <img class="origen-tubo" src="assets/tubo/origen.webp" width="1440" height="900" alt="" loading="lazy">
+      </picture>
+      <section class="que-es" id="que-es" aria-labelledby="titulo-que-es">
+        <h2 class="pregunta" id="titulo-que-es">¿Qué es <span class="junto">BID-M</span>?</h2>
+        <ul class="tarjetas">
+          <li class="tarjeta" style="--fondo: var(--lavanda)">
+            <h3 class="titular chico">Aprende a tu manera</h3>
+            <p>Explicaciones, ejercicios, videos, guías y simuladores, y tú eliges cómo estudiar.</p>
+            <img src="assets/stickers/lapiz.svg" alt="" width="200" height="196" loading="lazy">
+          </li>
+          <li class="tarjeta" style="--fondo: var(--sol)">
+            <h3 class="titular chico">Información en la que puedes confiar</h3>
+            <p data-provisional="revision-de-maestros">Fuentes verificadas y libros, y será revisada por maestros.</p>
+            <img src="assets/stickers/lupa.svg" alt="" width="200" height="196" loading="lazy">
+          </li>
+          <li class="tarjeta" style="--fondo: var(--azul)">
+            <h3 class="titular chico">Desde la raíz</h3>
+            <p>Si algo no sale, te mostramos qué tema anterior conviene repasar.</p>
+            <img src="assets/stickers/zanahoria.svg" alt="" width="200" height="196" loading="lazy">
+          </li>
+          <li class="tarjeta" style="--fondo: var(--brasa)">
+            <h3 class="titular chico">Gratuita y para todos</h3>
+            <p>Para estudiantes y para cualquier persona con ganas de aprender.</p>
+            <img src="assets/stickers/llave.svg" alt="" width="200" height="196" loading="lazy">
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- BLOQUE 3. Cómo aprendes aquí -->
+    <section class="panel metodo" id="como-funciona" tabindex="-1" aria-labelledby="titulo-metodo">
+      <div class="metodo-entrada">
+        <h2 class="titular gigante" id="titulo-metodo">No todos aprendemos igual</h2>
+        <p class="entrada">Hay quien entiende mejor con un video, quien necesita hacer ejercicios y quien aprende experimentando. En <span class="junto">BID-M</span> queremos que encuentres la forma que mejor te funciona, y que la página se acomode a ti, no al revés.</p>
+        <p>Por eso reunimos distintos métodos de estudio con respaldo científico, los vamos probando con estudiantes y seguimos agregando más.</p>
+      </div>
+
+      <ol class="pasos">
+        <li class="paso activo">
+          <div class="paso-texto">
+            <h3 class="titular chico">Entiende</h3>
+            <p>Te explicamos el tema de forma clara, en el formato que prefieras.</p>
+            <button class="pildora ver" type="button" aria-pressed="true" aria-controls="muestra-1">Ver ejemplo<span class="oculto"> de Entiende</span></button>
+          </div>
+          <div class="muestra" id="muestra-1" style="--fondo: var(--sol); --claro: var(--sol-claro)">
+            <div class="hoja">
+              <p class="ecuacion">2x + 6 = 14</p>
+              <div class="barras" role="img" aria-label="Dos tiras del mismo largo. Arriba x, x y 6. Abajo 14.">
+                <div class="tira"><span class="b-x" style="--v: 4">x</span><span class="b-x" style="--v: 4">x</span><span class="b-n" style="--v: 6">6</span></div>
+                <div class="tira"><span class="b-t" style="--v: 14">14</span></div>
+              </div>
+              <p>Las dos tiras miden lo mismo. Si quitas el 6, los 8 que quedan se reparten entre dos x. Cada x vale 4.</p>
+              <p class="nota">Ejemplo de explicación</p>
+            </div>
+          </div>
+        </li>
+        <li class="paso">
+          <div class="paso-texto">
+            <h3 class="titular chico">Practica</h3>
+            <p>Resuelve ejercicios con pistas que te guían sin darte la respuesta.</p>
+            <button class="pildora ver" type="button" aria-pressed="false" aria-controls="muestra-2">Ver ejemplo<span class="oculto"> de Practica</span></button>
+          </div>
+          <div class="muestra" id="muestra-2" style="--fondo: var(--menta); --claro: var(--menta-claro)">
+            <div class="hoja" id="practica">
+              <p class="ecuacion">2x + 10 = 16</p>
+              <div class="barras" aria-hidden="true">
+                <div class="tira"><span class="b-x" style="--v: 2">x</span><span class="b-x" style="--v: 2">x</span><span class="b-n" style="--v: 10">10</span></div>
+                <div class="tira"><span class="b-t" style="--v: 16">16</span></div>
+              </div>
+              <fieldset class="opciones">
+                <legend>¿Cuánto vale x?</legend>
+                <button class="pildora" type="button" data-x="2" aria-pressed="false">2</button>
+                <button class="pildora" type="button" data-x="3" aria-pressed="false">3</button>
+                <button class="pildora" type="button" data-x="6" aria-pressed="false">6</button>
+              </fieldset>
+              <p class="respuesta" role="status">Elige un número y mira cómo cambia la tira de arriba.</p>
+              <p class="nota">Ejercicio de muestra</p>
+            </div>
+          </div>
+        </li>
+        <li class="paso">
+          <div class="paso-texto">
+            <h3 class="titular chico">Ponte a prueba</h3>
+            <p>Mini exámenes y problemas distintos para comprobar lo que ya sabes.</p>
+            <button class="pildora ver" type="button" aria-pressed="false" aria-controls="muestra-3">Ver ejemplo<span class="oculto"> de Ponte a prueba</span></button>
+          </div>
+          <div class="muestra" id="muestra-3" style="--fondo: var(--lavanda); --claro: var(--lavanda-claro)">
+            <form class="hoja" id="prueba" novalidate>
+              <p class="ecuacion">3x + 5 = 20</p>
+              <p>Ahora sin tiras y sin pistas.</p>
+              <div class="campo">
+                <label for="valor-x">¿Cuánto vale x?</label>
+                <input id="valor-x" type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="prueba-respuesta">
+                <button class="pildora llena" type="submit">Revisar</button>
+              </div>
+              <p class="respuesta" id="prueba-respuesta" role="status">Escribe tu respuesta y revísala.</p>
+              <p class="nota">Ejercicio de muestra</p>
+            </form>
+          </div>
+        </li>
+        <li class="paso">
+          <div class="paso-texto">
+            <h3 class="titular chico">Repasa en días distintos</h3>
+            <p>Volver a un tema después de unos días ayuda a no olvidarlo.</p>
+            <button class="pildora ver" type="button" aria-pressed="false" aria-controls="muestra-4">Ver ejemplo<span class="oculto"> de Repasa en días distintos</span></button>
+          </div>
+          <div class="muestra" id="muestra-4" style="--fondo: var(--azul); --claro: var(--azul-claro)">
+            <div class="hoja">
+              <div class="calendario" role="img" aria-label="Calendario de dos semanas. El tema se aprende el día 1 y se repasa los días 3 y 10.">
+                <span class="dia-tema">1</span><span>2</span><span class="dia-repaso">3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                <span>8</span><span>9</span><span class="dia-repaso">10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+              </div>
+              <p>El día 1 aprendes el tema. Los días 3 y 10 lo repasas.</p>
+              <p class="nota">Ejemplo de calendario</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="metodo-cierre">
+        <p class="entrada">Siempre empezamos explicando y siempre te damos problemas para practicar, porque resolver más problemas es una de las mejores formas de entender un tema.</p>
+        <p>Estamos trabajando para que la página aprenda contigo y te sugiera lo que mejor te funciona.</p>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4. Materias. La lista de materias está en datos/materias.js -->
+    <section class="materias" id="materias" tabindex="-1" aria-labelledby="titulo-materias">
+      <div class="materias-entrada">
+        <h2 class="pregunta" id="titulo-materias">¿Qué puedes aprender?</h2>
+        <p>Empezamos por las bases, matemáticas y física, y poco a poco sumamos más materias.</p>
+      </div>
+      <div class="esfera" id="esfera" role="group" aria-label="Esfera de materias">
+        <div class="esfera-giro" id="esfera-giro"></div>
+      </div>
+      <div class="mando" id="mando" hidden>
+        <div class="mando-materia">
+          <button type="button" id="materia-anterior" aria-label="Materia anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p id="materia-elegida" role="status">Arrastra la esfera o toca una materia</p>
+          <button type="button" id="materia-siguiente" aria-label="Materia siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <button class="pildora" type="button" id="esfera-pausa">Pausar giro</button>
+      </div>
+      <noscript><p class="materias-pie">Activa JavaScript en tu navegador para ver la lista de materias.</p></noscript>
+      <p class="materias-pie">Y más en camino, como probabilidad y estadística o geografía.</p>
+    </section>
+
+    <!-- BLOQUE 5. De dónde sale la información. Los bloques retirados están en herramientas/guardado -->
+    <section id="confianza" aria-labelledby="titulo-confianza">
+      <div class="panel confianza">
+        <h2 class="titular gigante" id="titulo-confianza">¿De dónde obtenemos la información que&nbsp;aprendes? <img class="en-linea" src="assets/stickers/lupa.svg" alt="" width="200" height="196" loading="lazy"></h2>
+        <p class="entrada" data-provisional="revision-de-maestros">Toda nuestra información viene de fuentes verificadas de internet y de libros, y será revisada por maestros antes de publicarse. En cada lección te decimos de dónde salió, para que tú también puedas comprobarlo.</p>
+      </div>
+      <div class="par">
+        <div class="panel duda" style="--fondo: var(--brasa)">
+          <h3 class="titular">¿Encontraste un error?</h3>
+          <p class="entrada">Próximamente podrás reportarlo con un clic y lo revisaremos.</p>
+          <img src="assets/stickers/bandera.svg" alt="" width="200" height="196" loading="lazy">
+        </div>
+        <div class="panel duda" style="--fondo: var(--sol)">
+          <h3 class="titular">¿Y la inteligencia artificial?</h3>
+          <p class="entrada">La usamos solo cuando de verdad hace falta, por ejemplo para ayudarte a crear una guía de estudio, y siempre te avisamos.</p>
+          <img src="assets/stickers/robot.svg" alt="" width="200" height="196" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 6. Nosotros -->
+    <section class="panel nosotros" id="nosotros" aria-labelledby="titulo-nosotros">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/tubo/celular-final.webp" width="390" height="240">
+        <img class="nosotros-tubo" src="assets/tubo/final.webp" width="1440" height="420" alt="" loading="lazy">
+      </picture>
+      <div class="quienes">
+        <h2 class="titular gigante" id="titulo-nosotros">Somos un grupo de&nbsp;estudiantes de&nbsp;preparatoria</h2>
+        <p class="entrada">Empezamos <span class="junto">BID-M</span> porque vimos de cerca lo difícil que puede ser quedarse atrás en una materia, y quisimos construir la herramienta que nos hubiera gustado tener.</p>
+      </div>
+      <div class="rumbo">
+        <div>
+          <h3 class="titular chico">Misión</h3>
+          <p>Somos un grupo de estudiantes de preparatoria que creó <span class="junto">BID-M</span> para enseñar distintas materias de una forma diferente, con información de fuentes verificadas y con distintos métodos de estudio, para que cada persona encuentre la manera en que aprende mejor.</p>
+        </div>
+        <div>
+          <h3 class="titular chico">Visión</h3>
+          <p data-provisional="vision">Ser una plataforma gratuita donde cualquier persona interesada en aprender pueda hacerlo a su ritmo y a su manera, incluso sin internet, y descubra una experiencia de estudio distinta, más interactiva, más clara y hecha a su medida.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel valores" id="valores" aria-labelledby="titulo-valores">
+      <h2 class="pregunta" id="titulo-valores">Nuestros valores</h2>
+      <dl>
+        <div><dt class="titular chico">Confiabilidad</dt><dd>Todo lo que enseñamos tiene una fuente que puedes revisar.</dd></div>
+        <div><dt class="titular chico">Respaldo científico</dt><dd>Usamos métodos de estudio con evidencia o probados con estudiantes.</dd></div>
+        <div><dt class="titular chico">Accesibilidad</dt><dd>De forma gratuita, en cualquier dispositivo y con cualquier conexión.</dd></div>
+        <div><dt class="titular chico">Adaptación</dt><dd>La página se adapta a la persona, no al revés.</dd></div>
+        <div><dt class="titular chico">Claridad</dt><dd>Sin saturar y sin distracciones, solo lo que te ayuda a aprender.</dd></div>
+        <div><dt class="titular chico">Apertura</dt><dd>Siempre hay espacio para una materia, un tema o un método más.</dd></div>
+        <div><dt class="titular chico">Honestidad</dt><dd>Te decimos qué está listo, qué está en proceso y qué todavía no sabemos.</dd></div>
+      </dl>
+      <p class="para-quien">Si estás en la escuela, si estudias por tu cuenta o si solo tienes curiosidad, <span class="junto">BID-M</span> es para ti.</p>
+    </section>
+
+    <section class="panel preguntas" id="preguntas" tabindex="-1" aria-labelledby="titulo-preguntas">
+      <h2 class="titular" id="titulo-preguntas">Preguntas frecuentes <img class="en-linea" src="assets/stickers/globo.svg" alt="" width="200" height="196" loading="lazy"></h2>
+      <div class="lista-preguntas">
+        <div>
+          <h3>¿Tiene algún costo?</h3>
+          <p>BID-M es una plataforma gratuita. Por ahora todo el contenido y todas las herramientas son completamente gratuitos.</p>
+        </div>
+        <div>
+          <h3>¿Necesito crear una cuenta?</h3>
+          <p>No es obligatorio. Puedes explorar y estudiar sin registrarte. Cuando abramos las cuentas te recomendaremos crear una, porque así guardaremos tu progreso, podrás retomar donde te quedaste y la página podrá adaptarse mejor a la forma en que aprendes.</p>
+        </div>
+        <div>
+          <h3>¿De dónde sale la información?</h3>
+          <p data-provisional="revision-de-maestros">Toda la información que usamos viene de fuentes verificadas de internet y de libros, y será revisada por maestros. En cada lección te mostramos de dónde salió para que puedas comprobarlo tú mismo.</p>
+        </div>
+        <p>¿Tienes otra pregunta? Próximamente podrás preguntarle a <span class="junto">BID-M</span>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <ul class="azulejos">
+      <li style="--fondo: var(--lavanda); --claro: var(--lavanda-claro)"><button type="button" data-abre="aviso-privacidad"><img src="assets/stickers/escudo.svg" alt="" width="200" height="196" loading="lazy">Aviso de privacidad</button></li>
+      <li style="--fondo: var(--sol); --claro: var(--sol-claro)"><button type="button" data-abre="aviso-creditos"><img src="assets/stickers/firma.svg" alt="" width="200" height="196" loading="lazy">Créditos</button></li>
+      <li style="--fondo: var(--brasa)" data-provisional="reportar-error"><img src="assets/stickers/bandera.svg" alt="" width="200" height="196" loading="lazy"><span>Reportar un error <small>Próximamente</small></span></li>
+      <li style="--fondo: var(--azul)" data-provisional="contacto"><img src="assets/stickers/sobre.svg" alt="" width="200" height="196" loading="lazy"><span>Contacto <small>Próximamente</small></span></li>
+    </ul>
+    <div class="pie-texto">
+      <p class="titular chico">BID-M está en versión beta</p>
+      <p data-provisional="version-beta">Lo construimos paso a paso. Hoy ya puedes conocer el proyecto y probar los ejemplos de esta página. Pronto podrás estudiar más materias, guardar tu progreso y descargar lecciones para estudiar sin internet.</p>
+      <div class="pie-final">
+        <p>Proyecto estudiantil · Beta · 2026</p>
+        <a href="#inicio">Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="aviso-sesion" aria-labelledby="t-sesion">
+    <h2 class="titular chico" id="t-sesion">Las cuentas llegarán próximamente</h2>
+    <p>Cuando estén listas podrás guardar tu progreso y retomar donde te quedaste. Por ahora puedes ver todo sin registrarte.</p>
+    <form method="dialog"><button class="pildora llena">Entendido</button></form>
+  </dialog>
+  <dialog id="aviso-privacidad" aria-labelledby="t-privacidad">
+    <h2 class="titular chico" id="t-privacidad">Aviso de privacidad</h2>
+    <p data-provisional="aviso-de-privacidad">Esta página no te pide datos personales, no usa cookies y no guarda lo que respondes en los ejemplos. Antes de abrir las cuentas publicaremos el aviso completo.</p>
+    <form method="dialog"><button class="pildora llena">Entendido</button></form>
+  </dialog>
+  <dialog id="aviso-creditos" aria-labelledby="t-creditos">
+    <h2 class="titular chico" id="t-creditos">Créditos</h2>
+    <p>Los títulos usan la letra Anybody y los textos usan Public Sans. Las dos son libres, con <a href="fuentes/OFL.txt">licencia SIL Open Font License</a>. El tubo, los stickers y los íconos se dibujaron para <span class="junto">BID-M</span>.</p>
+    <form method="dialog"><button class="pildora llena">Entendido</button></form>
+  </dialog>
+</body>
+</html>
